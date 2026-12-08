@@ -58,4 +58,4 @@ this repository and the live site:
 git push origin main
 ```
 
-`netlify.toml` is kept for the Netlify copy (iyusufkhan.netlify.app), which deploys again when its credits allow.
+`netlify.toml` makes the Netlify copy (iyusufkhan.netlify.app) forward every address to GitHub Pages the next time it deploys. Until then it shows an old version: delete that site on app.netlify.com to take it down now.

@@ -3,20 +3,21 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Material &amp; Purchase Requisition · Case study · Yusuf Khan</title>
-  <meta name="description" content="Case study: an Odoo 16 material and purchase requisition suite for T&amp;I Projects Private Limited: approvals with email links, stock checks, material issue, purchase requisitions, RFQs, PO approval by amount and role-based dashboards.">
+  <title>Odoo Requisition &amp; Approval Workflow Case Study · Yusuf Khan</title>
+  <meta name="description" content="How I replaced manual material requests with one Odoo 16 flow: a stock check, approval by email, then a material issue or a purchase request and RFQ.">
   <meta name="author" content="Yusuf Khan">
   <meta name="theme-color" content="#f6f5f1" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#0c1220" media="(prefers-color-scheme: dark)">
   <link rel="canonical" href="https://yusufi8.github.io/work/material-requisition/">
 
   <meta property="og:type" content="article">
-  <meta property="og:title" content="Material &amp;amp; Purchase Requisition · Yusuf Khan">
-  <meta property="og:description" content="Case study: an Odoo 16 material and purchase requisition suite for T&amp;I Projects Private Limited: approvals with email links, stock checks, material issue, purchase requisitions, RFQs, PO approval by amount and role-based dashboards.">
+  <meta property="og:title" content="Material &amp; Purchase Requisition in Odoo · Yusuf Khan">
+  <meta property="og:description" content="How I replaced manual material requests with one Odoo 16 flow: a stock check, approval by email, then a material issue or a purchase request and RFQ.">
   <meta property="og:url" content="https://yusufi8.github.io/work/material-requisition/">
-  <meta property="og:image" content="https://yusufi8.github.io/images/og-image.png">
+  <meta property="og:image" content="https://yusufi8.github.io/images/share.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Yusuf Khan, Odoo Techno-Functional Consultant, Chennai, India">
   <meta name="twitter:card" content="summary_large_image">
 
   <link rel="icon" href="/images/favicon.svg" type="image/svg+xml">
@@ -24,12 +25,34 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;family=Space+Grotesk:wght@600;700&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/style.css">
   <link rel="stylesheet" href="/screens/screens.css">
 
+  <!-- Applies the saved theme before paint so there is no flash -->
   <script>
     try { const t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+  </script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": "https://yusufi8.github.io/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Material & Purchase Requisition",
+        "item": "https://yusufi8.github.io/work/material-requisition/"
+      }
+    ]
+  }
   </script>
 </head>
 <body>
@@ -47,6 +70,7 @@
     <symbol id="i-download" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19h14"/></symbol>
     <symbol id="i-phone" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M6.6 3.5h3l1.5 4-2 1.3a11 11 0 0 0 6.1 6.1l1.3-2 4 1.5v3a2 2 0 0 1-2 2A16.5 16.5 0 0 1 4.6 5.5a2 2 0 0 1 2-2Z"/></symbol>
     <symbol id="i-whatsapp" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 2.9 2.9 0 0 0-.9 2.2 5 5 0 0 0 1.1 2.7 11.5 11.5 0 0 0 4.4 3.9c1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.5-.3Z"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M4 5.5h16v10H9l-4.5 4v-4H4z"/><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M8 10.5h.01M12 10.5h.01M16 10.5h.01"/></symbol>
   </svg>
 
   <header class="nav" id="top">
@@ -57,17 +81,18 @@
       </a>
       <nav aria-label="Primary">
         <ul class="nav-links" id="nav-links">
-          <li><a href="/#work" class="active" aria-current="true">Projects</a></li>
+          <li><a href="/#services">Services</a></li>
+          <li><a href="/#work" class="active" aria-current="true">Work</a></li>
           <li><a href="/#process">How I work</a></li>
           <li><a href="/#experience">Experience</a></li>
-          <li><a href="/#skills">Skills</a></li>
           <li><a href="/#contact" class="nav-cta">Let's talk</a></li>
         </ul>
       </nav>
       <div class="nav-tools">
+        <a class="icon-btn" href="https://wa.me/918925788226?text=Hi%20Yusuf%2C%20I%20found%20your%20website.%20We%20use%20Odoo%20and%20need%20help%20with%3A%20" target="_blank" rel="noopener" aria-label="WhatsApp Yusuf (opens in a new tab)"><svg aria-hidden="true"><use href="#i-whatsapp"/></svg></a>
         <button class="icon-btn" id="theme-toggle" type="button" aria-label="Switch colour theme">
-          <svg class="i-sun"><use href="#i-sun"/></svg>
-          <svg class="i-moon"><use href="#i-moon"/></svg>
+          <svg class="i-sun" aria-hidden="true"><use href="#i-sun"/></svg>
+          <svg class="i-moon" aria-hidden="true"><use href="#i-moon"/></svg>
         </button>
         <button class="icon-btn menu-btn" id="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">
           <span></span><span></span>
@@ -79,15 +104,15 @@
   <main id="main">
     <section class="cs-hero">
       <div class="container">
-        <a class="crumb" href="/#work">← Back to projects</a>
-        <p class="case-where">T&amp;I Projects Private Limited, Coimbatore · Odoo 16 Enterprise</p>
+        <a class="crumb" href="/#work">← Back to work</a>
+        <p class="case-where">Built at T&amp;I · Odoo 16 Enterprise</p>
         <h1>Material &amp; Purchase Requisition</h1>
-        <p class="cs-lede">A set of custom Odoo 16 modules that takes a material request from creation through approval, stock check and issue from stores, and carries anything short through purchase requisition, RFQ, PO approval and receipt, with dashboards that show each team what is late.</p>
+        <p class="cs-lede">Material requests were handled by hand. I replaced them with one Odoo flow, from the request to a material issue or a purchase request and RFQ, with every step recorded.</p>
         <dl class="cs-meta">
-          <div><dt>Role</dt><dd>Developer, end to end</dd></div>
-          <div><dt>Company</dt><dd>T&amp;I Projects Private Limited</dd></div>
+          <div><dt>Role</dt><dd>Design and build</dd></div>
+          <div><dt>Where</dt><dd>T&amp;I, Coimbatore</dd></div>
           <div><dt>Platform</dt><dd>Odoo 16 Enterprise</dd></div>
-          <div><dt>Scope</dt><dd>Requests to purchase, with dashboards</dd></div>
+          <div><dt>Areas</dt><dd>Inventory, Purchase, Manufacturing</dd></div>
         </dl>
       </div>
     </section>
@@ -96,57 +121,63 @@
       <div class="cs-body">
           <section class="cs-section" id="problem">
             <h2>The problem</h2>
-            <p>Material requests were handled manually rather than through one structured flow in Odoo. That made it harder to see who had approved a request, to check stock before issuing material, to pass shortages on to purchasing consistently, and to see where any document was waiting.</p>
+            <p>Material requests were handled by hand rather than in one flow in Odoo. There was no clear approval trail, so it was hard to see who approved a request, whether stock was checked first, and where a request was waiting.</p>
           </section>
 
-          <section class="cs-section" id="solution">
-            <h2>What I built</h2>
+          <section class="cs-section" id="what">
+            <h2>What I did</h2>
             <ul class="cs-list">
-              <li><strong>Material requests</strong> as structured documents, with requester, department and business references.</li>
-              <li><strong>Approval workflow</strong>: Production Manager approval, then inventory review, with <strong>personal, login-protected approval links</strong> in the e-mails.</li>
-              <li><strong>Stock check and material issue</strong> through real stock transfers, including partial issue and returns.</li>
-              <li><strong>Purchase requisitions</strong> for shortages, approved by a director, then vendor quotes, <strong>RFQ</strong> and <strong>PO approval by order amount</strong>.</li>
-              <li><strong>Receipt and issue</strong> back to the requester once goods arrive.</li>
-              <li><strong>Management dashboard</strong> for directors and managers: requests raised and issued, request → issue and PR → PO times, shortages, and a process flow of where documents wait, by period and department.</li>
-              <li><strong>Product variants</strong> through the TI Variant Configurator, so requests name the exact variant.</li>
+              <li><strong>A short Request Materials pop-up</strong> for the person who needs material: department, date needed, priority, what it's for, and the products.</li>
+              <li><strong>A stock check by stores</strong> before anything moves.</li>
+              <li><strong>Role-based approval by email</strong>: the Production Manager approves, and a director approves shortages, in Odoo or straight from the email.</li>
+              <li><strong>Two ways forward</strong>: a material issue for what's in stock, or a purchase request and RFQ for what's short.</li>
+              <li><strong>Who and when</strong> recorded on every step.</li>
+              <li><strong>A Management dashboard</strong> where directors and managers see open requests and where documents wait.</li>
             </ul>
           </section>
 
-          <section class="cs-section" id="workflow">
+          <section class="cs-section" id="how">
             <h2>How it works</h2>
             <ol class="steps">
-              <li><strong>Request</strong>A production user answers a short Request Materials pop-up and submits it.</li>
-              <li><strong>Manager</strong>The Production Manager approves, from Odoo or the e-mail link.</li>
-              <li><strong>Stores</strong>Inventory reviews availability and issues what is in stock.</li>
-              <li><strong>Shortage</strong>Short items go to a director. Once approved, a purchase requisition is created and sent to Purchase automatically.</li>
-              <li><strong>Purchase</strong>Vendor quotes, RFQ, and PO approval by order amount.</li>
-              <li><strong>Receive &amp; issue</strong>Goods are received and issued to the requester.</li>
+              <li><strong>Request</strong>A user fills the short pop-up and submits it.</li>
+              <li><strong>Check and approve</strong>Stores check stock, and the Production Manager approves, in Odoo or from the email.</li>
+              <li><strong>Shortage</strong>Anything short goes to a director for approval.</li>
+              <li><strong>Issue or purchase</strong>In-stock items are issued. Approved shortages become a purchase request and an RFQ.</li>
             </ol>
           </section>
 
-          <section class="cs-section" id="screens">
+          <section class="cs-section" id="try">
             <h2>Try it</h2>
-            <p>Both screens are redrawn from the modules with sample data, so you can click through them. In the first, change the request in the pop-up, submit it and move it step by step. In the second, the Management dashboard directors and managers open: change the period, open a tab, or open it as another role.</p>
+            <p>Both screens are redrawn with sample data. In the first, submit the request and move it step by step. In the second, change the period, open a tab, or open it as another role.</p>
             <div class="shots-live">
               <figure class="screen">
                 <div class="screen-bar" aria-hidden="true"><i></i><i></i><i></i><span>Odoo 16 · Request Materials · sample data</span></div>
-                <div data-screen="requisition"><p class="screen-fallback">A material request in Odoo: a short pop-up, then manager approval, stock check, and either the issue or the shortage path through a director and a purchase requisition, each step recorded with the person and time.</p></div>
+                <div data-screen="requisition"><p class="screen-fallback">A material request in Odoo: a short pop-up, a stock check and approval, then either the material issue or the shortage path through a director and a purchase request.</p></div>
               </figure>
               <figure class="screen">
-                <div class="screen-bar" aria-hidden="true"><i></i><i></i><i></i><span>Odoo 16 · TI Dashboards › Management · sample data</span></div>
-                <div data-screen="management"><p class="screen-fallback">The dashboard: late documents, items short for a request, approvals waiting and vendor on-time rate, then late work by team and the oldest late documents.</p></div>
+                <div class="screen-bar" aria-hidden="true"><i></i><i></i><i></i><span>Odoo 16 · Management dashboard · sample data</span></div>
+                <div data-screen="management"><p class="screen-fallback">The Management dashboard with tabs by role, period filters and a process flow of where documents wait.</p></div>
               </figure>
             </div>
           </section>
 
-          <section class="cs-section" id="stack">
-            <h2>Built with</h2>
+          <section class="cs-section" id="tools">
+            <h2>Tools</h2>
             <ul class="tags"><li>Python</li><li>Odoo ORM</li><li>XML views</li><li>Mail templates</li><li>Security rules</li><li>Scheduled actions</li><li>PostgreSQL</li><li>Odoo 16 Enterprise</li></ul>
           </section>
 
+          <aside class="cs-cta" aria-labelledby="cta-title">
+            <h2 id="cta-title">Requests and approvals still on paper?</h2>
+            <p>Tell me how they work today, and I'll show you how they could run in Odoo.</p>
+            <div class="cs-cta-actions">
+              <a class="btn btn-primary" href="https://wa.me/918925788226?text=Hi%20Yusuf%2C%20we%20would%20like%20to%20set%20up%20a%20workflow%20or%20approvals%20in%20Odoo%20for%3A%20" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-whatsapp"/></svg>WhatsApp me<span class="sr-only"> (opens in a new tab)</span></a>
+              <a class="btn btn-ghost" href="mailto:yusufyt287@gmail.com?subject=Odoo%20help"><svg aria-hidden="true"><use href="#i-mail"/></svg>Email</a>
+            </div>
+          </aside>
+
           <nav class="cs-next" aria-label="More case studies">
-            <a href="/work/jobpilot/"><span>Previous</span><strong>Elakku</strong></a>
-            <a href="/work/variant-configurator/"><span>Next</span><strong>TI Variant Configurator</strong></a>
+            <a href="/work/elakku/"><span>Previous</span><strong>Elakku</strong></a>
+            <a href="/work/export-packing/"><span>Next</span><strong>Export Packing List &amp; Packing Slip</strong></a>
           </nav>
       </div>
     </div>
@@ -159,10 +190,11 @@
           <span class="brand-mark" aria-hidden="true">YK</span>
           <span class="brand-name">Yusuf Khan</span>
         </a>
-        <p>Odoo Techno-Functional Consultant · Odoo Developer<br>Chennai, India</p>
+        <p>Odoo Techno-Functional Consultant<br>Chennai, India</p>
       </div>
       <nav class="footer-nav" aria-label="Footer">
-        <a href="/#work">Projects</a>
+        <a href="/#services">Services</a>
+        <a href="/#work">Work</a>
         <a href="/#process">How I work</a>
         <a href="/#experience">Experience</a>
         <a href="/#skills">Skills</a>
@@ -171,8 +203,8 @@
       <ul class="socials">
         <li><a href="https://www.linkedin.com/in/yusuf-khan-8a1bb4378/" target="_blank" rel="noopener me" title="LinkedIn"><svg aria-hidden="true"><use href="#i-linkedin"/></svg><span class="sr-only">LinkedIn (opens in a new tab)</span></a></li>
         <li><a href="https://github.com/Yusufi8" target="_blank" rel="noopener me" title="GitHub"><svg aria-hidden="true"><use href="#i-github"/></svg><span class="sr-only">GitHub (opens in a new tab)</span></a></li>
-        <li><a href="https://wa.me/918925788226" target="_blank" rel="noopener" title="WhatsApp"><svg aria-hidden="true"><use href="#i-whatsapp"/></svg><span class="sr-only">WhatsApp (opens in a new tab)</span></a></li>
-        <li><a href="mailto:yusufyt287@gmail.com" title="E-mail"><svg aria-hidden="true"><use href="#i-mail"/></svg><span class="sr-only">E-mail</span></a></li>
+        <li><a href="https://wa.me/918925788226?text=Hi%20Yusuf%2C%20I%20found%20your%20website.%20We%20use%20Odoo%20and%20need%20help%20with%3A%20" target="_blank" rel="noopener" title="WhatsApp"><svg aria-hidden="true"><use href="#i-whatsapp"/></svg><span class="sr-only">WhatsApp (opens in a new tab)</span></a></li>
+        <li><a href="mailto:yusufyt287@gmail.com?subject=Odoo%20help" title="Email"><svg aria-hidden="true"><use href="#i-mail"/></svg><span class="sr-only">Email</span></a></li>
         <li><a href="tel:+918925788226" title="Call"><svg aria-hidden="true"><use href="#i-phone"/></svg><span class="sr-only">Call +91 89257 88226</span></a></li>
       </ul>
     </div>

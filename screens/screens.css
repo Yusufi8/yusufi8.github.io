@@ -166,28 +166,6 @@ button.oe-tile-n[aria-pressed="true"] { text-decoration-style: solid; }
 .oe-todo { color: var(--o-blue); font-weight: 500; }
 .oe-open { padding: 4px 10px; border-radius: 3px; background: var(--o-btn); color: #fff; font-size: 11px; font-weight: 600; text-transform: uppercase; }
 
-/* Variant configurator */
-.oe-combo { position: relative; }
-.oe-combo input { max-width: 320px; }
-.oe-drop { position: absolute; top: 100%; left: 0; z-index: 1; min-width: 240px; margin: 2px 0 0; padding: 4px 0; list-style: none; background: #fff; border: 1px solid var(--o-line); border-radius: 4px; box-shadow: 0 6px 18px rgba(0,0,0,.15); }
-.oe-drop button { width: 100%; padding: 7px 12px; border: 0; background: none; text-align: left; }
-.oe-drop button:hover, .oe-drop button:focus { background: #f0eef6; }
-.oe-cfg { display: flex; align-items: center; gap: 12px; }
-.oe-cfg div { display: grid; }
-.oe-thumb { display: grid; place-items: center; width: 52px; height: 52px; border-radius: 6px; background: #ede9f6; color: var(--o-purple); font-weight: 700; }
-.oe-attr { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
-.oe-attr legend { width: 100%; }
-.oe-pill { padding: 5px 12px; border: 1px solid #c9ccd2; border-radius: 3px; background: #fff; }
-.oe-pill:hover { border-color: var(--o-purple); }
-.oe-pill.on { border-color: var(--o-purple); background: var(--o-purple); color: #fff; }
-.oe-cfg-foot { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 8px 16px; }
-.oe-cfg-foot label { display: grid; gap: 3px; font-weight: 600; font-size: 12px; }
-.oe-cfg-foot input { width: 80px !important; }
-.oe-slide { display: grid; place-items: center; width: 28px; height: 28px; padding: 0; border: 0; border-radius: 3px; background: none; color: var(--o-btn); }
-.oe-slide:hover { background: #f3eef2; }
-.oe-slide svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.5; }
-.oe-slide circle { fill: #fff; }
-
 /* Narrow screens: the Odoo layout stacks the way Odoo's own mobile view does */
 @container (max-width: 620px) {
   .oe-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -211,7 +189,6 @@ button.oe-tile-n[aria-pressed="true"] { text-decoration-style: solid; }
 
 /* ---------- Shared bits for the current screens ---------- */
 .oe[data-screen="management"] { min-height: 560px; }
-.oe[data-screen="variant"] { min-height: 640px; }
 .oe[data-screen="packing"] { min-height: 600px; }
 .oe-muted-t { color: var(--o-muted); }
 .oe-small { font-size: 11.5px; }
@@ -226,22 +203,6 @@ button.oe-tile-n[aria-pressed="true"] { text-decoration-style: solid; }
 .oe-alert { color: #fff; background: var(--o-red); padding: 0 5px; border-radius: 3px; font-size: 11px; font-weight: 600; }
 .oe-warn { margin: 6px 0 10px; padding: 8px 10px; border-radius: 4px; background: #fff4d6; color: #5c4300; }
 .oe-warn p + p { margin-top: 2px; }
-
-/* Toggle switch, like Odoo's boolean_toggle */
-.oe-toggle { position: relative; width: 34px; height: 18px; padding: 0; border: 0; border-radius: 9px; background: #c5c8ce; vertical-align: middle; }
-.oe-toggle i { position: absolute; top: 2px; left: 2px; width: 14px; height: 14px; border-radius: 50%; background: #fff; transition: left .15s; }
-.oe-toggle[aria-checked="true"] { background: #017e84; }
-.oe-toggle[aria-checked="true"] i { left: 18px; }
-
-/* Product field and its dropdown */
-.oe-mode { display: inline-block; margin-top: 4px; font-size: 11px; color: var(--o-muted); }
-.oe-more { padding: 6px 12px; color: #017e84; font-size: 12px; }
-
-/* Configurator popup: purchase price panel under the variant choice */
-.oe-cfg-table td { vertical-align: top; }
-.oe-cfg-table .oe-attr { margin-top: 8px; }
-.oe-cfg-table input[type="number"] { width: 70px; }
-.oe-panel { display: grid; gap: 4px; padding: 10px 12px; border-radius: 4px; background: #f4f6fa; border: 1px solid #e1e5ee; font-size: 12.5px; }
 
 /* Management dashboard */
 .oe-demo { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; padding: 8px 16px; background: #fff8e6; border-bottom: 1px dashed #e3c77a; font-size: 12px; }

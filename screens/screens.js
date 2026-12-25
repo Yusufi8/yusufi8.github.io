@@ -2,11 +2,10 @@
 // Each one is redrawn from the current version of a module I built (Odoo 16, T&I Projects), with
 // sample data only (User 1, Hex Bolt, Sample Exports...), so no company records leave the company.
 // Put <div data-screen="name"></div> where one should appear:
-// requisition, management, people, variant or packing.
+// requisition, management, people or packing.
 (() => {
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const now = () => new Date().toTimeString().slice(0, 5);
-  const inr = (n, d = 2) => `₹ ${Number(n).toLocaleString('en-IN', { minimumFractionDigits: d, maximumFractionDigits: d })}`;
   const kg = (n) => Number(n).toFixed(2);
 
   // Window frame: Odoo's purple bar, an app name and the menu items passed in
@@ -433,244 +432,7 @@
   };
 
   // ======================================================================================
-  // 4. Variant configurator (ti_variant_configurator_reuse 16.0.2.2.4 + ti_purchase_variant_price
-  //    + ti_purchase_variant_price_configurator 16.0.1.1.1): an administrator switches a page's
-  //    product field to Variant Mode; the popup then picks the exact variant and shows its
-  //    purchase prices.
-  // ======================================================================================
-  const HB = {
-    name: 'Hex Bolt', code: 'HB',
-    attrs: [['Size', ['M8', 'M10', 'M12']], ['Length', ['30 mm', '50 mm']], ['Finish', ['Plain', 'Zinc plated']]],
-    skip: (v) => v[0] === 'M8' && v[1] === '50 mm',
-  };
-  const part = (x) => (/^[\d.]+ mm$/.test(x) ? x.split(' ')[0]
-    : /^[a-z]+( [a-z]+)+$/i.test(x) ? x.split(' ').map((w) => w[0]).join('').toUpperCase()
-    : /^[a-z]+$/i.test(x) && x.length > 3 ? x.slice(0, 2).toUpperCase() : x.replace(/ /g, '').toUpperCase());
-  const vref = (v) => `${HB.code}-${v.map(part).join('-')}`;
-  const VARIANTS = HB.attrs.map(([, o]) => o).reduce((acc, o) => acc.flatMap((a) => o.map((x) => [...a, x])), [[]]).filter((v) => !HB.skip(v));
-  // Purchase data per variant (sample): base price by size, +length, +finish
-  const base = (v) => ({ M8: 8.4, M10: 11.8, M12: 15.6 }[v[0]] + (v[1] === '50 mm' ? 1.6 : 0) + (v[2] === 'Zinc plated' ? 0.9 : 0));
-  const prices = (v) => {
-    const r = vref(v);
-    const b = base(v);
-    const neverBought = r === 'HB-M12-50-PL';
-    const variantPrice = ['HB-M10-50-ZP', 'HB-M10-30-ZP', 'HB-M12-30-ZP'].includes(r);
-    return {
-      vendor: variantPrice ? { price: +(b * 1.04).toFixed(2), disc: 5, forVariant: true } : r === 'HB-M8-30-ZP' ? null : { price: 13.0, disc: 0, forVariant: false },
-      last: neverBought ? null : { price: +b.toFixed(2), partner: 'Sample Steel Traders', date: '11/14/2026', order: 'P00031' },
-      others: neverBought ? [] : [{ partner: 'Demo Fasteners', price: +(b * 1.03).toFixed(2), date: '10/02/2026', order: 'P00019' }],
-      rfqs: r === 'HB-M10-50-ZP' ? [{ partner: 'Demo Fasteners', price: +(b * 1.05).toFixed(2), order: 'P00036' }] : [],
-    };
-  };
-  const RULES = [
-    { name: 'Bill of Materials lines', type: 'Registered adapter', model: 'BoM Line', field: 'product_id', view: '', mode: '', on: true },
-    { name: 'Material Requisition lines', type: 'Registered adapter', model: 'Material Requisition Line', field: 'product_id', view: '', mode: '', on: true },
-    { name: 'Request Materials popup', type: 'Registered adapter', model: 'Request Materials (wizard line)', field: 'product_id', view: '', mode: '', on: true },
-    { name: 'Manufacturing Order - Product', type: 'Product field', model: 'Production Order', field: 'product_id', view: '', mode: 'Variant Mode', on: true },
-    { name: 'Manufacturing Order - Components and By-products', type: 'Product field', model: 'Stock Move', field: 'product_id', view: 'mrp.production.form', mode: 'Variant Mode', on: true },
-    { name: 'Transfers - Operations (disabled example)', type: 'Product field', model: 'Stock Move', field: 'product_id', view: 'stock.picking.form', mode: 'Variant Mode', on: false, key: 'transfer' },
-    { name: 'Scrap - Product (disabled example)', type: 'Product field', model: 'Scrap', field: 'product_id', view: '', mode: 'Variant Mode', on: false },
-  ];
-
-  const variant = (box) => {
-    const rules = RULES.map((r) => ({ ...r }));
-    const transferRule = rules.find((r) => r.key === 'transfer');
-    const s = { page: 'rules', open: null, q: '', typing: false, cfg: null, lines: { transfer: [], po: [] }, vv: ['M10', '50 mm', 'Zinc plated'] };
-    const variantMode = () => transferRule.on && transferRule.mode === 'Variant Mode';
-
-    // ---- Configuration › Variant Selection Rules
-    const rulesList = () => `
-      <div class="oe-page-title"><span>Variant Selection Rules</span></div>
-      <div class="oe-sheet">
-        <div class="oe-table-wrap"><table class="oe-table"><thead><tr><th>Name</th><th>Type</th><th>Model</th><th>Field Name</th><th>Target View</th><th>Selection Mode</th><th>Active</th></tr></thead><tbody>
-        ${rules.map((r, i) => `<tr class="${r.on ? '' : 'oe-muted'}">
-          <td>${r.type === 'Product field' ? `<button type="button" class="oe-link oe-rowlink" data-rule="${i}">${esc(r.name)}</button>` : esc(r.name)}</td>
-          <td>${r.type}</td><td>${r.model}</td><td><code>${r.field}</code></td><td>${r.view ? `<code>${r.view}</code>` : ''}</td><td>${r.mode}</td>
-          <td><button type="button" class="oe-toggle" role="switch" aria-checked="${r.on}" data-onoff="${i}" aria-label="Active: ${esc(r.name)}"><i></i></button></td></tr>`).join('')}
-        </tbody></table></div>
-        <p class="oe-hint oe-pad">Registered adapters cover the custom screens. A <b>Product field</b> rule switches any other product field to Variant Mode, on one view or on every view, with no code per screen. Users reload the page after a change.</p>
-      </div>`;
-
-    const ruleForm = () => {
-      const r = rules[s.open];
-      return `
-      <div class="oe-page-title"><span><button type="button" class="oe-link" data-go="rules">Variant Selection Rules</button> / <b>${esc(r.name)}</b></span></div>
-      <div class="oe-sheet">
-        <div class="oe-grid2">
-          <div class="oe-read"><p class="oe-sep">Target</p>
-            <p><span>Model</span>${r.model}</p><p><span>Product Field</span>Product (<code>${r.field}</code>)</p><p><span>Target View</span>${r.view ? `<code>${r.view}</code>` : 'every view that shows the field'}</p></div>
-          <div><p class="oe-sep">Behaviour</p>
-            <fieldset><legend>Selection Mode</legend>${['Variant Mode', 'Normal Mode'].map((m) => `<label class="oe-radio"><input type="radio" name="mode-${box.id}" value="${m}" data-mode${r.mode === m ? ' checked' : ''}>${m}</label>`).join('')}</fieldset>
-            <p class="oe-inline">Active <button type="button" class="oe-toggle" role="switch" aria-checked="${r.on}" data-onoff="${s.open}" aria-label="Active"><i></i></button></p></div>
-        </div>
-        <p class="oe-sep">Activation conditions</p>
-        <div class="oe-grid2 oe-read"><p><span>Allowed Groups</span>any user</p><p><span>Product domain</span><code>[]</code></p></div>
-        <p class="oe-sep">Coverage</p>
-        <pre class="oe-pre">${r.view === 'stock.picking.form' ? 'Transfer [stock.view_picking_form] - applies' : r.view ? 'Production Order [mrp.mrp_production_form_view] - applies' : 'Production Order [mrp.mrp_production_form_view] - applies\nProduction Order list [mrp.mrp_production_tree_view] - applies'}</pre>
-        ${r.key === 'transfer' ? '<p class="oe-hint">Switch it on, then open <button type="button" class="oe-link" data-go="transfer">the transfer</button> and type "bolt".</p>' : ''}
-      </div>`;
-    };
-
-    // ---- A product field: the dropdown follows the rule
-    const productField = (where) => {
-      const vm = where === 'po' || variantMode();
-      const q = s.q.toLowerCase();
-      let items = [];
-      if (s.typing && q) {
-        const exact = VARIANTS.find((v) => vref(v).toLowerCase() === q);
-        if (exact) items = [{ label: `[${vref(exact)}] Hex Bolt (${exact.join(', ')})`, v: exact }];
-        else if ('hex bolt'.includes(q) || q.includes('bolt')) items = vm ? [{ label: `Hex Bolt <small>(${VARIANTS.length} variants)</small>`, tmpl: true }] : VARIANTS.map((v) => ({ label: `[${vref(v)}] Hex Bolt (${v.join(', ')})`, v }));
-      }
-      return `<div class="oe-combo">
-        <input type="text" data-search placeholder="Type a product, e.g. bolt" value="${esc(s.q)}" aria-label="Product" role="combobox" aria-autocomplete="list" aria-expanded="${items.length > 0}" aria-controls="${box.id}-drop" autocomplete="off">
-        ${items.length ? `<ul class="oe-drop" role="listbox" id="${box.id}-drop">${items.slice(0, 8).map((it, i) => `<li role="none"><button type="button" role="option" ${it.tmpl ? 'data-tmpl="1"' : `data-pickv="${i}"`}>${it.label}</button></li>`).join('')}${items.length > 8 ? `<li role="none" class="oe-more">Search More… (${items.length} variants)</li>` : ''}</ul>` : ''}
-        <span class="oe-mode">${vm ? 'Variant Mode' : 'Normal Mode: every variant listed'}</span>
-      </div>`;
-    };
-
-    const transfer = () => `
-      <div class="oe-page-title"><span>Transfers / <b>WH/INT/00012</b></span></div>
-      <ol class="oe-status" aria-label="Status"><li class="on">Draft</li><li>Waiting</li><li>Ready</li><li>Done</li></ol>
-      <div class="oe-sheet">
-        <div class="oe-grid2 oe-read"><p><span>Source Location</span>WH/Stock</p><p><span>Destination Location</span>WH/Production</p></div>
-        <div class="oe-tabs"><span class="on">Operations</span><span>Additional Info</span></div>
-        <div class="oe-table-wrap"><table class="oe-table"><thead><tr><th>Product</th><th class="num">Demand</th><th>Unit</th><th><span class="sr-only">Change variant</span></th></tr></thead><tbody>
-          ${s.lines.transfer.map((l, i) => `<tr class="${l.fresh ? 'oe-new' : ''}"><td><b>[${vref(l.v)}]</b> Hex Bolt (${l.v.join(', ')})</td><td class="num">${l.qty.toFixed(2)}</td><td>Units</td><td>${variantMode() ? slider('transfer', i) : ''}</td></tr>`).join('')}
-          <tr><td colspan="4">${productField('transfer')}</td></tr>
-        </tbody></table></div>
-        <p class="oe-hint oe-pad">${variantMode() ? 'The rule is on: typing lists the product once, and choosing it opens the configurator.' : 'The rule is off: Odoo lists every variant, as standard. <button type="button" class="oe-link" data-go="rule5">Switch the rule on</button> to see the difference.'}</p>
-      </div>`;
-
-    const po = () => `
-      <div class="oe-page-title"><span>Requests for Quotation / <b>P00037</b></span></div>
-      <ol class="oe-status" aria-label="Status"><li class="on">RFQ</li><li>RFQ Sent</li><li>Purchase Order</li></ol>
-      <div class="oe-sheet">
-        <div class="oe-grid2 oe-read"><p><span>Vendor</span>Sample Steel Traders</p><p><span>Order Deadline</span>12/02/2026</p></div>
-        <div class="oe-tabs"><span class="on">Products</span><span>Other Information</span></div>
-        <div class="oe-table-wrap"><table class="oe-table"><thead><tr><th>Product</th><th class="num">Quantity</th><th class="num">Unit Price</th><th class="num">Disc.%</th><th class="num">Previous price</th><th><span class="sr-only">Change variant</span></th></tr></thead><tbody>
-          ${s.lines.po.map((l, i) => {
-            const p = prices(l.v);
-            const unit = p.vendor ? p.vendor.price : (p.last ? p.last.price : 0);
-            const disc = p.vendor ? p.vendor.disc : 0;
-            const net = unit * (1 - disc / 100);
-            const prev = p.last && p.last.price;
-            const pct = prev ? ((net - prev) / prev) * 100 : null;
-            return `<tr class="${l.fresh ? 'oe-new' : ''}"><td><b>[${vref(l.v)}]</b> Hex Bolt (${l.v.join(', ')})</td><td class="num">${l.qty.toFixed(2)}</td><td class="num">${unit.toFixed(2)}</td><td class="num">${disc.toFixed(2)}</td>
-              <td class="num">${prev ? `${prev.toFixed(2)} <span class="${Math.abs(pct) >= 5 ? 'oe-alert' : 'oe-muted-t'}">${pct >= 0 ? '+' : ''}${pct.toFixed(1)}%</span>` : '<small>never bought</small>'}</td><td>${slider('po', i)}</td></tr>`;
-          }).join('')}
-          <tr><td colspan="6">${productField('po')}</td></tr>
-        </tbody></table></div>
-        <p class="oe-hint oe-pad">Purchase lines always use the configurator. The previous price column turns red when the price moves 5% or more from the last one (a Purchase setting).</p>
-      </div>`;
-
-    const product = () => {
-      const v = s.vv;
-      const p = prices(v);
-      return `
-      <div class="oe-page-title"><span>Product Variants / <b>[${vref(v)}] Hex Bolt (${v.join(', ')})</b></span></div>
-      <div class="oe-control"><label class="oe-inline">Variant <select data-f="vv">${VARIANTS.map((x) => `<option value="${x.join('|')}"${x.join('|') === v.join('|') ? ' selected' : ''}>${vref(x)}</option>`).join('')}</select></label></div>
-      <div class="oe-sheet">
-        <div class="oe-tabs"><span>General Information</span><span>Inventory</span><span class="on">Purchase</span></div>
-        <div class="oe-table-wrap"><table class="oe-table"><thead><tr><th>Vendor</th><th>Variant</th><th class="num">Min Qty</th><th class="num">Price</th><th class="num">Discount</th></tr></thead><tbody>
-          ${p.vendor && p.vendor.forVariant ? `<tr><td>Sample Steel Traders</td><td>${v.join(', ')}</td><td class="num">100.00</td><td class="num">${p.vendor.price.toFixed(2)}</td><td class="num">5.00</td></tr>` : ''}
-          <tr class="${p.vendor && p.vendor.forVariant ? 'oe-muted' : ''}"><td>Sample Steel Traders</td><td><i>All variants</i></td><td class="num">0.00</td><td class="num">13.00</td><td class="num">0.00</td></tr>
-          <tr><td>Demo Fasteners</td><td><i>All variants</i></td><td class="num">0.00</td><td class="num">13.40</td><td class="num">0.00</td></tr>
-        </tbody></table></div>
-        ${p.vendor && p.vendor.forVariant ? '<p class="oe-hint oe-pad">This variant has its own price from Sample Steel Traders, so their "All variants" row is ignored for it.</p>' : ''}
-        <p class="oe-sep">Last Purchase (this variant)</p>
-        <div class="oe-grid2 oe-read">${p.last ? `<p><span>Last Purchase Price</span>${inr(p.last.price)}</p><p><span>Last Purchase Date</span>${p.last.date}</p><p><span>Last Vendor</span>${p.last.partner}</p><p><span>Purchase Order</span>${p.last.order}</p>`
-          : '<p><span>Last Purchase Price</span>never bought</p>'}</div>
-        <p class="oe-hint">After the line discount, tax excluded, in company currency and the product's unit. Reporting only: cost and valuation are never changed.</p>
-      </div>`;
-    };
-
-    const slider = (where, i) => `<button type="button" class="oe-slide" data-re="${where}:${i}" aria-label="Change variant" title="Change variant"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4h7M13 4h1M2 12h1M7 12h7M2 8h3M9 8h5" /><circle cx="11" cy="4" r="1.6"/><circle cx="5" cy="12" r="1.6"/><circle cx="7" cy="8" r="1.6"/></svg></button>`;
-
-    // ---- The popup: purchase_product_configurator's modal, sales price hidden, purchase price panel under it
-    const pop = () => {
-      if (!s.cfg) return '';
-      const bad = HB.skip(s.cfg.v);
-      const p = !bad && prices(s.cfg.v);
-      const money = (x) => inr(x.price);
-      const vendorLine = s.cfg.where === 'po' ? `<div><strong>This vendor (Sample Steel Traders):</strong> ${p && p.vendor ? `${money(p.vendor)} per Units${p.vendor.disc ? ` less ${p.vendor.disc}%` : ''} <span class="oe-muted-t">(vendor price list${p.vendor.forVariant ? '' : ', for the whole product'})</span>` : '<span class="oe-muted-t">no vendor price for this variant yet</span>'}</div>` : '';
-      return `<div class="oe-dialog" role="dialog" aria-label="Configure">
-        <div class="oe-dialog-box oe-wide">
-          <header><strong>Configure</strong><button type="button" class="oe-x" data-act="cancel" aria-label="Close">×</button></header>
-          <div class="oe-table-wrap"><table class="oe-table oe-cfg-table"><thead><tr><th>Product</th><th class="num">Quantity</th></tr></thead><tbody><tr>
-            <td><div class="oe-cfg"><span class="oe-thumb" aria-hidden="true">HB</span><div><b>Hex Bolt</b><small>${bad ? 'not available' : `[${vref(s.cfg.v)}]`}</small></div></div>
-              ${HB.attrs.map(([a, opts], i) => `<fieldset class="oe-attr"><legend>${a}</legend>${opts.map((o) => `<button type="button" class="oe-pill ${s.cfg.v[i] === o ? 'on' : ''}" data-attr="${i}" data-val="${o}" aria-pressed="${s.cfg.v[i] === o}">${o}</button>`).join('')}</fieldset>`).join('')}</td>
-            <td class="num"><input type="number" min="1" value="${s.cfg.qty}" data-cqty aria-label="Quantity"></td></tr></tbody></table></div>
-          <div class="oe-panel" aria-live="polite">${bad ? '<p class="oe-red">This combination does not exist.</p>' : `
-            ${vendorLine}
-            <div><strong>Last bought:</strong> ${p.last ? `${money(p.last)} per Units from ${p.last.partner} on ${p.last.date} (${p.last.order})` : '<span class="oe-muted-t">never bought</span>'}</div>
-            ${p.others.length ? `<div><strong>Other vendors:</strong> ${p.others.map((o) => `${o.partner} ${money(o)} per Units on ${o.date} (${o.order})`).join('; ')}</div>` : ''}
-            ${p.rfqs.length ? `<div><strong>Open RFQs:</strong> ${p.rfqs.map((o) => `${o.partner} ${money(o)} per Units (${o.order})`).join('; ')}</div>` : ''}
-            <div class="oe-muted-t oe-small">Purchase prices after discount, without tax, in the unit and currency of each order.</div>`}
-          </div>
-          <footer><button type="button" class="oe-btn" data-act="confirm"${bad ? ' disabled' : ''}>Confirm</button><button type="button" class="oe-btn oe-btn-2" data-act="cancel">Cancel</button></footer>
-        </div>
-      </div>`;
-    };
-
-    const PAGES = { rules: 'Variant Selection Rules', transfer: 'Transfer', po: 'Purchase', product: 'Product variant' };
-    const draw = (focusSel) => {
-      const body = s.page === 'rules' ? (s.open === null ? rulesList() : ruleForm()) : s.page === 'transfer' ? transfer() : s.page === 'po' ? po() : product();
-      redraw(box, frame(s.page === 'po' ? 'Purchase' : s.page === 'transfer' ? 'Inventory' : s.page === 'product' ? 'Purchase' : 'Manufacturing',
-        Object.entries(PAGES).map(([k, l]) => `<button type="button" data-go="${k}" class="${s.page === k ? 'on' : ''}" aria-pressed="${s.page === k}">${l}</button>`).join(''),
-        '<span class="oe-user">Administrator</span>', body + pop()), focusSel);
-      const inp = box.querySelector('[data-search]');
-      if (inp && document.activeElement === inp) inp.setSelectionRange(inp.value.length, inp.value.length);
-    };
-
-    const openCfg = (where, v, qty, at) => { s.cfg = { where, v: [...v], qty, at }; s.typing = false; s.q = ''; draw('.oe-pill.on'); };
-
-    box.addEventListener('input', (e) => {
-      if (e.target.matches('[data-search]')) { s.q = e.target.value; s.typing = true; draw('[data-search]'); }
-      if (e.target.matches('[data-cqty]')) s.cfg.qty = Math.max(1, Number(e.target.value) || 1);
-    });
-    box.addEventListener('change', (e) => {
-      if (e.target.matches('[data-mode]')) { rules[s.open].mode = e.target.value; draw('[data-mode]:checked'); }
-      if (e.target.dataset.f === 'vv') { s.vv = e.target.value.split('|'); draw('[data-f="vv"]'); }
-    });
-    box.addEventListener('click', (e) => {
-      const b = e.target.closest('button');
-      if (!b) return;
-      const d = b.dataset;
-      if (d.go) {
-        if (d.go === 'rule5') { s.page = 'rules'; s.open = rules.indexOf(transferRule); draw('[data-onoff]'); return; }
-        s.page = d.go; s.open = null; s.q = ''; s.typing = false; s.cfg = null;
-        draw(`[data-go="${d.go}"]`);
-      }
-      if (d.rule) { s.open = Number(d.rule); draw('[data-mode]:checked'); }
-      if (d.onoff) { rules[d.onoff].on = !rules[d.onoff].on; draw(`[data-onoff="${d.onoff}"]`); }
-      if (d.tmpl) openCfg(s.page, ['M10', '50 mm', 'Zinc plated'], 10, null);
-      if (d.pickv) {
-        const label = b.textContent;
-        const v = VARIANTS.find((x) => label.includes(vref(x)));
-        s.lines[s.page].forEach((l) => { l.fresh = false; });
-        s.lines[s.page].push({ v, qty: 1, fresh: true });
-        s.q = ''; s.typing = false;
-        draw('[data-search]');
-      }
-      if (d.attr) { s.cfg.v[d.attr] = d.val; draw(`[data-attr="${d.attr}"][data-val="${d.val}"]`); }
-      if (d.re) { const [where, i] = d.re.split(':'); const l = s.lines[where][i]; openCfg(where, l.v, l.qty, Number(i)); }
-      if (d.act === 'confirm') {
-        const list = s.lines[s.cfg.where];
-        list.forEach((l) => { l.fresh = false; });
-        const line = { v: s.cfg.v, qty: s.cfg.qty, fresh: true };
-        if (s.cfg.at === null) list.push(line); else list[s.cfg.at] = line;
-        s.cfg = null;
-        draw('[data-search]');
-      }
-      if (d.act === 'cancel') { s.cfg = null; draw('[data-search]'); }
-    });
-    box.addEventListener('keydown', (e) => { if (e.key === 'Escape' && (s.cfg || s.typing)) { s.cfg = null; s.typing = false; draw('[data-search]'); } });
-    document.addEventListener('click', (e) => { if (s.typing && !box.contains(e.target)) { s.typing = false; draw(); } });
-    draw();
-  };
-
-  // ======================================================================================
-  // 5. Export packing (T&I_Export_Packing_Customization 16.0.8.1.1): the Packing List tab of a
+  // 4. Export packing (T&I_Export_Packing_Customization): the Packing List tab of a
   //    delivery in four steps, then the Packing List (PL) and the Packing Slip (PS) it prints.
   // ======================================================================================
   const GOODS = [
@@ -834,7 +596,7 @@
     draw();
   };
 
-  const SCREENS = { requisition, management, people, variant, packing };
+  const SCREENS = { requisition, management, people, packing };
   document.querySelectorAll('[data-screen]').forEach((box, i) => {
     const make = SCREENS[box.dataset.screen];
     if (!make) return;

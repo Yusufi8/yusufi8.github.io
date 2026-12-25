@@ -1,17 +1,21 @@
 # Yusuf Khan · Portfolio
 
-Personal site of Yusuf Khan, Odoo Techno-Functional Consultant at T&I Projects Private Limited, Coimbatore.
-Live at **https://yusufi8.github.io** (GitHub Pages). The older copy at iyusufkhan.netlify.app is paused while Netlify credits are used up.
+Personal site of Yusuf Khan, Odoo Techno-Functional Consultant in Chennai, India.
+Live at **https://yusufi8.github.io** (GitHub Pages).
 
 A static site with no build step.
 
 ```
-index.html                 Home: hero, featured work, experience, skills, about, contact
-work/<project>/index.html  One case-study page per featured project
-404.html                   Not-found page (Netlify serves it automatically)
+index.html                 Home: hero, services, work, how I work, experience, skills, FAQ, contact
+work/<project>/index.html  One case study per project (requisition, export packing, people tracking, Elakku);
+                           jobpilot/ and variant-configurator/ are redirect stubs
+404.html                   Not-found page (GitHub Pages serves it automatically)
 style.css                  Design tokens (light/dark) and all components
-script.js                  Theme toggle, mobile menu, scroll highlights, reveal, workflow animation, copy email
-images/                    Profile photo, favicon, share image; images/work/ holds sanitized project screenshots
+script.js                  Theme toggle, mobile menu, scroll highlights, reveal, "How I work" tabs
+screens/                   The clickable Odoo screens (screens.js draws them, screens.css styles them)
+chat/                      The chat: answers.md (every answer) and chat.js
+images/                    Profile photo, favicon, share image (share.png); images/work/ holds sanitized
+                           screenshots, not used on pages
 resume/                    Downloadable CV (Yusuf-Khan-CV.pdf)
 robots.txt, sitemap.xml    Search engine files; add new pages to the sitemap
 netlify.toml               Publish settings and response headers
@@ -34,19 +38,28 @@ are at the top of the file. Edit it, push, and the site has the new answers with
 `chat/chat.js` runs a small Hugging Face model (all-MiniLM-L6-v2, about 25 MB, cached after the first visit) in the
 visitor's browser to find the closest question. It doesn't write text of its own, needs no API key and costs nothing. On
 slow connections it uses keyword matching instead. Unanswered questions, "I have a project" and "I'm hiring" end in a
-ready-written WhatsApp or e-mail message. Contact details and the Instagram link are at the top of `chat/chat.js`.
+ready-written WhatsApp or email message. Contact details and the Instagram link are at the top of `chat/chat.js`.
 
 ## Editing
 
-- The problem picker ("What's slowing your business down?") and "How I work" are tab panels in `index.html`.
+- "How I work" is a tab panel and the FAQ uses `<details>` in `index.html`.
   Any button with `data-chat="question"` opens the chat with that question, and `data-chat-flow="project"` or `"job"` starts a flow.
+- Services are `<article class="service">` cards; each ends with an "Ask for a quote" WhatsApp link.
 - Home-page projects are `<article class="project">` blocks (with a clickable screen) and `<article class="case">` cards in `index.html`.
-- The clickable Odoo screens live in `screens/`: `<div data-screen="requisition|variant|packing|management|people">` draws one.
-  They are redrawn from the current versions of my modules with sample data only (User 1, Hex Bolt, Sample Exports), never real company records.
-- Each case study has the same sections: problem, solution, contribution, workflow, architecture, technologies, testing, status.
-  The architecture diagram is plain HTML (`.arch` layers), so it reflows on phones.
+- The clickable Odoo screens live in `screens/`: `<div data-screen="requisition|management|people|packing">` draws one.
+  They are redrawn from my work with sample data only (User 1, Hex Bolt, Sample Exports), never real company records.
+- Each case study has the same sections: problem, what I did, how it works, try it, tools, call to action, previous/next.
 - Colours and fonts are CSS variables at the top of `style.css`; light-theme colours are chosen to meet WCAG AA contrast.
 - To update a CV, replace the PDF in `resume/` and keep the file name.
+
+## Content rules
+
+- No counts (modules, tests, projects, users, years beyond "more than a year").
+- No status labels such as "live", "in UAT" or "in testing".
+- No prices: every offer ends in "Ask for a quote".
+- No certifications.
+- No Tally.
+- Sample data only on every screen and image.
 
 ## Deploy
 

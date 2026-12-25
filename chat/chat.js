@@ -1,7 +1,7 @@
 // "Ask me" chat. Every answer comes from chat/answers.md, written by Yusuf; nothing is generated.
 // A small Hugging Face model (all-MiniLM-L6-v2) runs in the visitor's browser and picks the closest
 // question. Until it has loaded, or on slow connections, keyword matching picks instead.
-// Two guided flows (a project, a job) end in a ready-written WhatsApp or e-mail message.
+// Two guided flows (a project, a job) end in a ready-written WhatsApp or email message.
 (() => {
   const ME = {
     phone: '918925788226',
@@ -18,6 +18,7 @@
   const STORE = 'yk-chat';
 
   const wa = (text) => `https://wa.me/${ME.phone}${text ? `?text=${encodeURIComponent(text)}` : ''}`;
+  const HELLO = 'Hi Yusuf, I found your website. We use Odoo and need help with: ';
   const mail = (subject, body) => `mailto:${ME.email}?subject=${encodeURIComponent(subject)}${body ? `&body=${encodeURIComponent(body)}` : ''}`;
 
   // ---------- Answers file ----------
@@ -166,8 +167,8 @@
 
   const icon = (id) => `<svg aria-hidden="true"><use href="#i-${id}"/></svg>`;
   const BUTTONS = {
-    whatsapp: () => ME.phone && `<a class="chat-act chat-wa" href="${wa('Hi Yusuf, I found you through your website.')}" target="_blank" rel="noopener">${icon('whatsapp')}WhatsApp</a>`,
-    email: () => `<a class="chat-act" href="${mail('Hello from your website')}">${icon('mail')}E-mail</a>`,
+    whatsapp: () => ME.phone && `<a class="chat-act chat-wa" href="${wa(HELLO)}" target="_blank" rel="noopener">${icon('whatsapp')}WhatsApp</a>`,
+    email: () => `<a class="chat-act" href="${mail('Hello from your website')}">${icon('mail')}Email</a>`,
     call: () => `<a class="chat-act" href="tel:+${ME.phone}">${icon('phone')}Call</a>`,
     cv: () => `<a class="chat-act" href="${ME.cv}" download>${icon('download')}Download CV</a>`,
     linkedin: () => `<a class="chat-act" href="${ME.linkedin}" target="_blank" rel="noopener">${icon('linkedin')}LinkedIn</a>`,
@@ -182,7 +183,7 @@
     return html ? `<div class="chat-acts">${html}</div>` : '';
   };
 
-  const START_CHIPS = ['Who is Yusuf?', 'What have you built?', 'Are you available for freelance projects?', 'Are you open to full-time jobs?'];
+  const START_CHIPS = ['Who is Yusuf?', 'What services do you offer?', 'What have you built?', 'Are you open to full-time jobs?'];
 
   let root, log, form, input, chipsEl, statusEl, launcher;
   let history = [];   // [{who, html}] kept for this browser tab
@@ -228,7 +229,7 @@
     project: {
       steps: [
         { key: 'need', say: "Great, let's plan it. What do you need help with?",
-          chips: ['A new custom module', 'Reports or documents', 'Workflow and approvals', 'A dashboard', 'Upgrade to a newer Odoo', 'Support and fixes', 'Something else'] },
+          chips: ['Fix or support my Odoo', 'Workflow and approvals', 'Reports or documents', 'A dashboard', 'Access rights or data', 'User training', 'Something else'] },
         { key: 'about', say: 'Tell me a little about it: your business, your Odoo version, and what should happen. A sentence or two is enough.', chips: ['Skip'] },
         { key: 'who', say: "And who should I reply to? Your name, and company if you'd like.", chips: ['Skip'] },
       ],
@@ -238,7 +239,7 @@
         if (a.who) lines.push(`I'm ${a.who}.`);
         lines.push('Could you share a quote and timeline?');
         return { text: lines.join('\n'), subject: `Odoo project: ${a.need}`,
-          say: "Thanks! Here's your message, ready to send. I'll reply with any questions, then a **quote and timeline**. Rates are flexible." };
+          say: "Thanks! Here's your message, ready to send. I'll reply with any questions, then a **scope and quote**." };
       },
     },
     job: {
@@ -285,7 +286,7 @@
     await reply(`${render(done.say)}<blockquote class="chat-draft">${esc(done.text).replace(/\n/g, '<br>')}</blockquote>
       <div class="chat-acts">
         <a class="chat-act chat-wa" href="${wa(done.text)}" target="_blank" rel="noopener">${icon('whatsapp')}Send on WhatsApp</a>
-        <a class="chat-act" href="${mail(done.subject, done.text)}">${icon('mail')}Send by e-mail</a>
+        <a class="chat-act" href="${mail(done.subject, done.text)}">${icon('mail')}Send by email</a>
         ${extra}
       </div>`, ['What have you built?', 'How do you work on a project?']);
   };
@@ -296,6 +297,12 @@
   const PRICE_DATA = /variant|last (purchase |sale )?price|price (check|history|alert)|vendor price|purchase price/i;
 
   const answer = async (q) => {
+    // A question that is exactly one of the headings (page buttons, follow-up chips) gets that answer
+    const exact = entries.findIndex((e) => e.q.toLowerCase() === q.trim().toLowerCase());
+    if (exact > -1) {
+      const e = entries[exact];
+      return reply(render(e.text) + buttons(e.buttons), e.next.length ? e.next : START_CHIPS);
+    }
     let { top: [score, i], near } = await best(q);
     const pricing = MONEY.test(q) && !PRICE_DATA.test(q) ? entries.findIndex((e) => e.q === 'What do you charge?') : -1;
     if (pricing > -1) { score = 1; i = pricing; }
@@ -304,10 +311,10 @@
       return reply(render(e.text) + buttons(e.buttons), e.next.length ? e.next : START_CHIPS);
     }
     const msg = `Hi Yusuf, I have a question from your website: ${q}`;
-    return reply(`<p>That isn't in my answers yet. Ask me directly on WhatsApp or by e-mail and I'll reply myself.</p>
+    return reply(`<p>That isn't in my answers yet. Ask me directly on WhatsApp or by email and I'll reply myself.</p>
       <div class="chat-acts">
         <a class="chat-act chat-wa" href="${wa(msg)}" target="_blank" rel="noopener">${icon('whatsapp')}Ask on WhatsApp</a>
-        <a class="chat-act" href="${mail('A question from your website', msg)}">${icon('mail')}E-mail</a>
+        <a class="chat-act" href="${mail('A question from your website', msg)}">${icon('mail')}Email</a>
       </div>${near.length ? '<p class="chat-near">Or maybe one of these:</p>' : ''}`, near.length ? near : START_CHIPS);
   };
 
@@ -365,8 +372,8 @@
         <button type="submit" aria-label="Send">${icon('send')}</button>
       </form>
       <nav class="chat-foot" aria-label="Contact Yusuf">
-        <a href="${wa('Hi Yusuf, I found you through your website.')}" target="_blank" rel="noopener">${icon('whatsapp')}WhatsApp</a>
-        <a href="${mail('Hello from your website')}">${icon('mail')}E-mail</a>
+        <a href="${wa(HELLO)}" target="_blank" rel="noopener">${icon('whatsapp')}WhatsApp</a>
+        <a href="${mail('Hello from your website')}">${icon('mail')}Email</a>
         <a href="tel:+${ME.phone}">${icon('phone')}${ME.phoneShown}</a>
       </nav>`;
     document.body.append(root, launcher);
@@ -396,7 +403,7 @@
   };
 
   const greet = () => {
-    add('bot', `<p>Hi, I'm Yusuf, an Odoo Techno-Functional Consultant from Chennai. 👋</p><p>Ask me anything about my work, or tell me about your project. Everything here is written by me, and you can reach me directly on WhatsApp, e-mail or phone.</p>`);
+    add('bot', `<p>Hi, I'm Yusuf, an Odoo Techno-Functional Consultant from Chennai. 👋</p><p>Ask me anything about my work, or tell me about your project. Everything here is written by me, and you can reach me directly on WhatsApp, email or phone.</p>`);
     setChips(START_CHIPS);
   };
 

@@ -21,7 +21,7 @@
   <meta name="twitter:card" content="summary_large_image">
 
   <link rel="icon" href="/images/favicon.svg" type="image/svg+xml">
-  <link rel="apple-touch-icon" href="/images/logo.png">
+  <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -88,7 +88,7 @@
   <header class="nav" id="top">
     <div class="nav-inner">
       <a href="#top" class="brand" aria-label="Yusuf Khan, back to top">
-        <span class="brand-mark" aria-hidden="true">YK</span>
+        <img class="brand-mark" src="/images/favicon.svg" width="34" height="34" alt="">
         <span class="brand-name">Yusuf Khan</span>
       </a>
       <nav aria-label="Primary">
@@ -392,53 +392,127 @@
         <header class="section-head">
           <p class="eyebrow">How I work</p>
           <h2>From the first conversation to people using it</h2>
+          <p class="section-sub">Seven steps in three stages: plan before building, test before releasing, and stay after release.</p>
         </header>
 
         <div class="process" data-tabs data-autoplay>
+          <div class="process-phases" aria-hidden="true"><span>Plan</span><span>Deliver</span><span>Support</span></div>
           <div class="process-steps" role="tablist" aria-label="Project steps">
-            <button role="tab" id="s1" aria-controls="sp1" aria-selected="true"><span class="mono">01</span>Understand</button>
-            <button role="tab" id="s2" aria-controls="sp2" aria-selected="false" tabindex="-1"><span class="mono">02</span>Agree</button>
-            <button role="tab" id="s3" aria-controls="sp3" aria-selected="false" tabindex="-1"><span class="mono">03</span>Build</button>
-            <button role="tab" id="s4" aria-controls="sp4" aria-selected="false" tabindex="-1"><span class="mono">04</span>Test</button>
-            <button role="tab" id="s5" aria-controls="sp5" aria-selected="false" tabindex="-1"><span class="mono">05</span>Release</button>
-            <button role="tab" id="s6" aria-controls="sp6" aria-selected="false" tabindex="-1"><span class="mono">06</span>Train &amp; support</button>
+            <button role="tab" id="s1" aria-controls="sp1" aria-selected="true"><span class="step-dot mono">01</span><span class="step-name">Understand</span></button>
+            <button role="tab" id="s2" aria-controls="sp2" aria-selected="false" tabindex="-1"><span class="step-dot mono">02</span><span class="step-name">Design</span></button>
+            <button role="tab" id="s3" aria-controls="sp3" aria-selected="false" tabindex="-1"><span class="step-dot mono">03</span><span class="step-name">Agree</span></button>
+            <button role="tab" id="s4" aria-controls="sp4" aria-selected="false" tabindex="-1"><span class="step-dot mono">04</span><span class="step-name">Build</span></button>
+            <button role="tab" id="s5" aria-controls="sp5" aria-selected="false" tabindex="-1"><span class="step-dot mono">05</span><span class="step-name">Test</span></button>
+            <button role="tab" id="s6" aria-controls="sp6" aria-selected="false" tabindex="-1"><span class="step-dot mono">06</span><span class="step-name">Release</span></button>
+            <button role="tab" id="s7" aria-controls="sp7" aria-selected="false" tabindex="-1"><span class="step-dot mono">07</span><span class="step-name">Train &amp; support</span></button>
           </div>
-          <div class="process-bar" aria-hidden="true"><i></i></div>
           <div class="process-panel" role="tabpanel" id="sp1" aria-labelledby="s1">
-            <h3>I talk to the people who do the work</h3>
-            <p>Before changing anything, I follow one real document from start to end with the users, and note what standard Odoo already does well.</p>
-            <p class="process-eg"><span class="mono">From my work</span>Material requests: I followed a request from the person who needs material, through stores and approvals, to purchase.</p>
-            <p class="process-out mono">You get: A clear picture of how it works today</p>
+            <div class="process-main">
+              <p class="process-phase mono">Plan · Step 1 of 7</p>
+              <h3>I learn how your team works today</h3>
+              <p>I sit with the people who do the work, follow one real document from start to end, and note where time is lost and what standard Odoo already does well.</p>
+              <p class="process-eg"><span class="mono">From my work</span>Material requests: I followed a request from the person who needs material, through stores and approvals, to purchase.</p>
+            </div>
+            <div class="process-get">
+              <p class="mono">You get</p>
+              <ul>
+                <li>Notes of how it works today</li>
+                <li>The problems to solve, in your words</li>
+                <li>What standard Odoo already covers</li>
+              </ul>
+            </div>
           </div>
           <div class="process-panel" role="tabpanel" id="sp2" aria-labelledby="s2" hidden>
-            <h3>A before-and-after workflow, agreed first</h3>
-            <p>I draw how the process works now and how it will work in Odoo, and agree it with management before I build.</p>
-            <p class="process-eg"><span class="mono">From my work</span>Every change I make at T&amp;I is planned this way with management.</p>
-            <p class="process-out mono">You get: A workflow you can sign off</p>
+            <div class="process-main">
+              <p class="process-phase mono">Plan · Step 2 of 7</p>
+              <h3>I design the Odoo side before any code</h3>
+              <p>I design how it will work in Odoo: the steps and who approves each one, the screens and fields each role sees, who can see and change what, and the layout of every printed document.</p>
+              <p class="process-eg"><span class="mono">From my work</span>Access rights at T&amp;I: I designed role-based access, and made every action on a shared login traceable to a named person.</p>
+            </div>
+            <div class="process-get">
+              <p class="mono">You get</p>
+              <ul>
+                <li>A before-and-after workflow</li>
+                <li>Screen and document layouts</li>
+                <li>Who can see and do what</li>
+              </ul>
+            </div>
           </div>
           <div class="process-panel" role="tabpanel" id="sp3" aria-labelledby="s3" hidden>
-            <h3>Standard Odoo first, code only where needed</h3>
-            <p>I configure what Odoo already does, and write Python, XML and QWeb only for what's missing, so Odoo is extended, not fought.</p>
-            <p class="process-eg"><span class="mono">From my work</span>Export packing: the Packing List and Packing Slip print from each delivery in the company's own export layout.</p>
-            <p class="process-out mono">You get: Configuration and modules kept in Git</p>
+            <div class="process-main">
+              <p class="process-phase mono">Plan · Step 3 of 7</p>
+              <h3>Nothing is built until you agree</h3>
+              <p>We walk through the design with your management and the people who will use it. Changes are made on paper, where they are cheap, and the scope is written down.</p>
+              <p class="process-eg"><span class="mono">From my work</span>Every change I make at T&amp;I is planned this way with management.</p>
+            </div>
+            <div class="process-get">
+              <p class="mono">You get</p>
+              <ul>
+                <li>A workflow you can sign off</li>
+                <li>A written scope and timeline</li>
+              </ul>
+            </div>
           </div>
           <div class="process-panel" role="tabpanel" id="sp4" aria-labelledby="s4" hidden>
-            <h3>Tested before anyone relies on it</h3>
-            <p>Each change is tested on a copy of the database. Then your users try it, step by step, before release.</p>
-            <p class="process-eg"><span class="mono">From my work</span>Export packing: each version was checked against the export team's printouts before release.</p>
-            <p class="process-out mono">You get: A safe copy to try, and test steps</p>
+            <div class="process-main">
+              <p class="process-phase mono">Deliver · Step 4 of 7</p>
+              <h3>Standard Odoo first, code only where needed</h3>
+              <p>I configure what Odoo already does, and write Python, XML and QWeb only for what's missing, so Odoo is extended, not fought.</p>
+              <p class="process-eg"><span class="mono">From my work</span>Export packing: the Packing List and Packing Slip print from each delivery in the company's own export layout.</p>
+            </div>
+            <div class="process-get">
+              <p class="mono">You get</p>
+              <ul>
+                <li>Configuration and modules kept in Git</li>
+                <li>Standard Odoo wherever it fits</li>
+              </ul>
+            </div>
           </div>
           <div class="process-panel" role="tabpanel" id="sp5" aria-labelledby="s5" hidden>
-            <h3>A careful release</h3>
-            <p>A backup first, then the release through Git and GitHub on the server, with checks right after.</p>
-            <p class="process-eg"><span class="mono">From my work</span>At T&amp;I I release each change myself, working on the servers over SSH.</p>
-            <p class="process-out mono">You get: A backed-up, checked release</p>
+            <div class="process-main">
+              <p class="process-phase mono">Deliver · Step 5 of 7</p>
+              <h3>Tested before anyone relies on it</h3>
+              <p>Each change is tested on a copy of the database. Then your users try it, step by step, before release.</p>
+              <p class="process-eg"><span class="mono">From my work</span>Export packing: each version was checked against the export team's printouts before release.</p>
+            </div>
+            <div class="process-get">
+              <p class="mono">You get</p>
+              <ul>
+                <li>A safe copy to try</li>
+                <li>Test steps for your users</li>
+              </ul>
+            </div>
           </div>
           <div class="process-panel" role="tabpanel" id="sp6" aria-labelledby="s6" hidden>
-            <h3>People who know how to use it</h3>
-            <p>Hands-on sessions and short SOPs for each role, in English, Tamil or Hindi, and support after release.</p>
-            <p class="process-eg"><span class="mono">From my work</span>At T&amp;I I trained the marketing team on Odoo Email Marketing and its campaign templates.</p>
-            <p class="process-out mono">You get: Trained users and someone to ask</p>
+            <div class="process-main">
+              <p class="process-phase mono">Deliver · Step 6 of 7</p>
+              <h3>A careful release</h3>
+              <p>A backup first, then the release through Git and GitHub on the server, with checks right after.</p>
+              <p class="process-eg"><span class="mono">From my work</span>At T&amp;I I release each change myself, working on the servers over SSH.</p>
+            </div>
+            <div class="process-get">
+              <p class="mono">You get</p>
+              <ul>
+                <li>A backup before every release</li>
+                <li>Checks right after</li>
+              </ul>
+            </div>
+          </div>
+          <div class="process-panel" role="tabpanel" id="sp7" aria-labelledby="s7" hidden>
+            <div class="process-main">
+              <p class="process-phase mono">Support · Step 7 of 7</p>
+              <h3>People who know how to use it</h3>
+              <p>Hands-on sessions and short SOPs for each role, in English, Tamil or Hindi, and support after release.</p>
+              <p class="process-eg"><span class="mono">From my work</span>At T&amp;I I trained the marketing team on Odoo Email Marketing and its campaign templates.</p>
+            </div>
+            <div class="process-get">
+              <p class="mono">You get</p>
+              <ul>
+                <li>Hands-on sessions</li>
+                <li>Short SOPs for each role</li>
+                <li>Someone to ask after release</li>
+              </ul>
+            </div>
           </div>
         </div>
       </div>
@@ -616,7 +690,7 @@
     <div class="container footer-grid">
       <div class="footer-brand">
         <a href="#top" class="brand" aria-label="Yusuf Khan, back to top">
-          <span class="brand-mark" aria-hidden="true">YK</span>
+          <img class="brand-mark" src="/images/favicon.svg" width="34" height="34" alt="">
           <span class="brand-name">Yusuf Khan</span>
         </a>
         <p>Odoo Techno-Functional Consultant<br>Chennai, India</p>

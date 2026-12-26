@@ -336,12 +336,15 @@ buttons: cv
 asked: process | methodology | approach | how do you work | steps | workflow of your work
 next: How do you test your work? | I have a project for you
 
-1. **Understand**: I talk to the people who do the work and follow one real document.
-2. **Agree**: a before-and-after workflow, agreed with management before I build.
-3. **Build**: standard Odoo first, code only where needed.
-4. **Test**: on a copy of the database, then with your users.
-5. **Release**: a backup first, then the release through Git, with checks.
-6. **Train and support**: hands-on sessions, SOPs, and support after release.
+Seven steps in three stages: plan, deliver and support.
+
+1. **Understand** (plan): I talk to the people who do the work and follow one real document.
+2. **Design** (plan): the Odoo side first: the steps and approvals, the screens each role sees, access rights and document layouts.
+3. **Agree** (plan): we walk through the design with management, and nothing is built until you agree.
+4. **Build** (deliver): standard Odoo first, code only where needed.
+5. **Test** (deliver): on a copy of the database, then with your users.
+6. **Release** (deliver): a backup first, then the release through Git, with checks.
+7. **Train and support** (support): hands-on sessions, SOPs, and support after release.
 
 ## Can you train our users?
 asked: training | user training | documentation | user guide | manual | handover | support after go live
@@ -433,7 +436,7 @@ asked: full implementation | full cycle | end to end | erp implementation | impl
 next: How do you work on a project? | Can you upgrade our Odoo to a newer version?
 buttons: project, whatsapp
 
-I haven't led a full Odoo implementation from scratch on my own. What I do every day is take each change through the full cycle: understand the process, agree the workflow, build it, test it, release it and train the users, across Sales, Purchase, Inventory and Manufacturing. For a new setup, let's talk about your business first and I'll tell you honestly where I can help.
+I haven't led a full Odoo implementation from scratch on my own. What I do every day is take each change through the full cycle: understand the process, design and agree the workflow, build it, test it, release it and train the users, across Sales, Purchase, Inventory and Manufacturing. For a new setup, let's talk about your business first and I'll tell you honestly where I can help.
 
 ## What is Odoo?
 asked: odoo | what is erp | erp | why odoo | odoo meaning

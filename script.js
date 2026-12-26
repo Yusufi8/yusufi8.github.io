@@ -79,14 +79,20 @@ document.querySelectorAll('[data-tabs]').forEach((box) => {
   let timer = null;
 
   const select = (tab, focus) => {
-    tabs.forEach((t) => {
+    tabs.forEach((t, i) => {
       const on = t === tab;
       t.setAttribute('aria-selected', String(on));
+      t.toggleAttribute('data-done', i < tabs.indexOf(tab));
       t.tabIndex = on ? 0 : -1;
       document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
     });
     if (bar) bar.style.width = `${((tabs.indexOf(tab) + 1) / tabs.length) * 100}%`;
-    if (focus) tab.focus();
+    // On phones the steps scroll sideways: keep the chosen one in view without moving the page
+    const strip = tab.parentElement;
+    if (strip.scrollWidth > strip.clientWidth) {
+      strip.scrollTo({ left: tab.offsetLeft - strip.offsetLeft - 8, behavior: calm ? 'auto' : 'smooth' });
+    }
+    if (focus) tab.focus({ preventScroll: true });
   };
   const stop = () => { clearInterval(timer); timer = null; };
 

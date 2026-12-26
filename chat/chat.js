@@ -229,7 +229,7 @@
     project: {
       steps: [
         { key: 'need', say: "Great, let's plan it. What do you need help with?",
-          chips: ['Fix or support my Odoo', 'Workflow and approvals', 'Reports or documents', 'A dashboard', 'Access rights or data', 'User training', 'Something else'] },
+          chips: ['A custom module', 'Fix or support my Odoo', 'Workflow and approvals', 'Connect Odoo to another system', 'Reports or documents', 'A dashboard', 'Access rights or data', 'User training', 'Something else'] },
         { key: 'about', say: 'Tell me a little about it: your business, your Odoo version, and what should happen. A sentence or two is enough.', chips: ['Skip'] },
         { key: 'who', say: "And who should I reply to? Your name, and company if you'd like.", chips: ['Skip'] },
       ],
@@ -403,7 +403,7 @@
   };
 
   const greet = () => {
-    add('bot', `<p>Hi, I'm Yusuf, an Odoo Techno-Functional Consultant from Chennai. 👋</p><p>Ask me anything about my work, or tell me about your project. Everything here is written by me, and you can reach me directly on WhatsApp, email or phone.</p>`);
+    add('bot', `<p>Hi, I'm Yusuf, an Odoo consultant and developer from Chennai. 👋</p><p>Ask me anything about my work, or tell me about your project. Everything here is written by me, and you can reach me directly on WhatsApp, email or phone.</p>`);
     setChips(START_CHIPS);
   };
 

@@ -23,7 +23,7 @@ asked: tell me about yourself | who are you | about you | introduce yourself | w
 next: What services do you offer? | What have you built? | Which Odoo versions do you work with?
 buttons: cv, linkedin
 
-I'm **Yusuf Khan**, an **Odoo Techno-Functional Consultant** from Chennai, India. I make Odoo fit the way a team works: I find what's slowing people down, set up or build what's missing, and train the people who use it.
+I'm **Yusuf Khan**, an **Odoo Techno-Functional Consultant & Developer** from Chennai, India. I make Odoo fit the way a team works: I find what's slowing people down, design and build the Odoo modules that fix it, and train the people who use them.
 
 At **T&I** I work on a live Odoo 16 Enterprise database used every day by Sales, Purchase, Inventory, Manufacturing and Engineering.
 
@@ -35,14 +35,16 @@ Both sides of Odoo:
 - **Functional:** I sit with the users, understand the process, and decide what Odoo should do (and what it already does without custom code).
 - **Technical:** I build what's missing: models, views, approval workflows, QWeb reports, dashboards, access rights and scheduled jobs, in Python, XML and JavaScript.
 
-Then I test it on a copy, release it, and train the people who use it.
+Then I test it on a copy, release it, and train the people who use it. As a freelancer I do both sides myself, so there's no hand-off between the person who understands your process and the person who writes the code.
 
 ## What services do you offer?
 asked: services | what can you do for us | what do you offer | help with odoo | odoo services | how can you help | offer
 next: How do we start working together? | Can you fix problems in our existing Odoo? | What do you charge?
 buttons: project, whatsapp
 
-Four kinds of Odoo help:
+Six kinds of Odoo help, from consulting to code:
+- **Custom Odoo modules**: new models, views and approval workflows in Python, XML and QWeb, and extensions to core and third-party apps.
+- **Integrations and APIs**: REST API endpoints, Odoo's XML-RPC and JSON-RPC APIs and webhooks, tested with Postman.
 - **Support and fixes**: I find whether standard Odoo or custom code causes a problem, then fix it, configure it or route it.
 - **Workflows and approvals**: requests, stock checks, approvals by email, purchase requests and RFQs, with who and when on every step.
 - **Reports, documents and dashboards**: QWeb PDFs in your own layout, and management pages with tabs by role.

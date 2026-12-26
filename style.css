@@ -134,7 +134,15 @@ h1, h2, h3, h4 {
 }
 
 .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; margin-right: auto; }
-.brand-mark { display: block; width: 34px; height: 34px; border-radius: 9px; box-shadow: 0 0 0 1px color-mix(in srgb, var(--ink) 12%, transparent); }
+.brand-mark { display: flex; align-items: center; height: 46px; }
+.brand-mark img { display: block; height: 46px; width: auto; }
+.brand-mark .logo-dark { display: none; }
+:root[data-theme="dark"] .brand-mark .logo-light { display: none; }
+:root[data-theme="dark"] .brand-mark .logo-dark { display: block; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .brand-mark .logo-light { display: none; }
+  :root:not([data-theme="light"]) .brand-mark .logo-dark { display: block; }
+}
 .brand-name { font-family: var(--font-display); font-weight: 600; font-size: 1.02rem; }
 
 .nav-links { display: flex; align-items: center; gap: 4px; }

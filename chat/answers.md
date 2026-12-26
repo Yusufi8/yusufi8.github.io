@@ -46,7 +46,7 @@ Four kinds of Odoo help:
 - **Support and fixes**: I find whether standard Odoo or custom code causes a problem, then fix it, configure it or route it.
 - **Workflows and approvals**: requests, stock checks, approvals by email, purchase requests and RFQs, with who and when on every step.
 - **Reports, documents and dashboards**: QWeb PDFs in your own layout, and management pages with tabs by role.
-- **Access, data and training**: role-based access, clean master data, and hands-on training with SOPs in English, Tamil or Hindi.
+- **Access, data and training**: role-based access, master data mining, and hands-on training in English, Tamil or Hindi, with SOPs in English.
 
 Each one starts with a short conversation. There's no price list: you get a clear scope and quote.
 
@@ -138,7 +138,7 @@ Highlights from my work at T&I (Odoo 16). You can click through all four in the 
 - **Export packing**: the Packing List and one Packing Slip sticker per package, printed from each delivery.
 - **People tracking**: on a shared login, every step shows the real person.
 - **Management dashboard**: one page for directors and managers, with tabs by role.
-- Also: **variant price history**, **drawing revisions**, **access roles** and **clean contact data**.
+- Also: **variant price history**, **drawing revisions**, **access roles** and **contact data mining**.
 
 ## Tell me about the requisition workflow
 asked: material requisition | material request | purchase requisition | requisition | approval workflow | procurement | mr | pr | requisition to purchase | indent | store request | who approves a request | production manager approval
@@ -330,7 +330,7 @@ buttons: cv
 - **Data:** PostgreSQL, SQL, MySQL.
 - **Integration:** REST APIs, XML-RPC, webhooks, Postman.
 - **Tools:** Git and GitHub, Linux (Ubuntu, SSH), Jira, VS Code, PyCharm.
-- **Functional:** requirements analysis, workflow automation, UAT, user training and SOPs, data migration and cleanup.
+- **Functional:** requirements analysis, workflow automation, UAT, user training and SOPs, data migration and data mining.
 
 ## How do you work on a project?
 asked: process | methodology | approach | how do you work | steps | workflow of your work
@@ -339,18 +339,18 @@ next: How do you test your work? | I have a project for you
 Seven steps in three stages: plan, deliver and support.
 
 1. **Understand** (plan): I talk to the people who do the work and follow one real document.
-2. **Design** (plan): the Odoo side first: the steps and approvals, the screens each role sees, access rights and document layouts.
-3. **Agree** (plan): we walk through the design with management, and nothing is built until you agree.
+2. **Design** (plan): how it will run in Odoo, written down as a before-and-after workflow: the steps, who approves, and who can see what.
+3. **Agree** (plan): I go through the workflow with management, and changes happen here, before any code.
 4. **Build** (deliver): standard Odoo first, code only where needed.
 5. **Test** (deliver): on a copy of the database, then with your users.
 6. **Release** (deliver): a backup first, then the release through Git, with checks.
-7. **Train and support** (support): hands-on sessions, SOPs, and support after release.
+7. **Train and support** (support): hands-on sessions, SOPs in English, and support after release.
 
 ## Can you train our users?
 asked: training | user training | documentation | user guide | manual | handover | support after go live
 next: How do you work on a project? | Do you give support after delivery?
 
-Yes, it's part of how I work. I run hands-on sessions and write short SOPs for each role, in English, Tamil or Hindi. At T&I I also trained the marketing team on Odoo Email Marketing.
+Yes, it's part of how I work. I run hands-on sessions in English, Tamil or Hindi, and write step-by-step SOPs in English. At T&I I also trained the marketing team on Odoo Email Marketing.
 
 ## Do you give support after delivery?
 asked: support | maintenance | bug fixing | after delivery | ongoing support | retainer | monthly support
@@ -385,7 +385,7 @@ asked: data migration | import data | data import | data cleanup | clean data | 
 next: Can you upgrade our Odoo to a newer version? | How do we start working together?
 buttons: project
 
-Yes. At T&I I cleaned duplicates and inconsistencies out of contact and product master data, standardised it and set up sales teams. For an import, I map your spreadsheet columns to Odoo fields, try it on a copy first and show you the result before it goes into the live database.
+Yes. At T&I I mined contact and product master data for duplicates and inconsistencies, standardised it and set up sales teams. For an import, I map your spreadsheet columns to Odoo fields, try it on a copy first and show you the result before it goes into the live database.
 
 ## Can you work with our team?
 asked: work with our developers | your team | agency | odoo partner | subcontract | white label | collaborate | join our team | work with other developers
@@ -406,7 +406,7 @@ asked: urgent | emergency | asap | weekend | after hours | quick fix | productio
 next: Can you fix problems in our existing Odoo? | How can I contact you?
 buttons: whatsapp, call
 
-Message me on **WhatsApp** with what's wrong. A problem on a live system comes first, and I'll tell you quickly whether I can take it and how soon. For ongoing work, we can agree on response times up front.
+Message me on **WhatsApp** with what's wrong. Send a screenshot if you can, and I'll tell you whether I can take it and when. For ongoing work, we can agree on response times up front.
 
 ## Can you help with Odoo Email Marketing?
 asked: email marketing | mass mailing | newsletter | marketing emails | email templates | email campaigns
@@ -534,8 +534,6 @@ buttons: whatsapp, email, call
 The quickest way is **WhatsApp**. You can also email or call me:
 - WhatsApp or phone: +91 89257 88226
 - Email: yusufyt287@gmail.com
-
-I usually reply the same day.
 
 ## Can I see your CV?
 asked: cv | resume | curriculum vitae | download cv | biodata

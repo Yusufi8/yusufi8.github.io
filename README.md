@@ -14,7 +14,8 @@ style.css                  Design tokens (light/dark) and all components
 script.js                  Theme toggle, mobile menu, scroll highlights, reveal, "How I work" tabs
 screens/                   The clickable Odoo screens (screens.js draws them, screens.css styles them)
 chat/                      The chat: answers.md (every answer) and chat.js
-images/                    Profile photo, favicon, share image (share.png); images/work/ holds sanitized
+images/                    Profile photo, share image (share.png); images/brand/ holds the logo (mark.png for light,
+                           mark-dark.png for dark), favicon and phone icon; images/work/ holds sanitized
                            screenshots, not used on pages
 resume/                    Downloadable CV (Yusuf-Khan-CV.pdf)
 robots.txt, sitemap.xml    Search engine files; add new pages to the sitemap

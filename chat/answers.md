@@ -46,7 +46,7 @@ Six kinds of Odoo help, from consulting to code:
 - **Custom Odoo modules**: new models, views and approval workflows in Python, XML and QWeb, and extensions to core and third-party apps.
 - **Integrations and APIs**: REST API endpoints, Odoo's XML-RPC and JSON-RPC APIs and webhooks, tested with Postman.
 - **Support and fixes**: I find whether standard Odoo or custom code causes a problem, then fix it, configure it or route it.
-- **Workflows and approvals**: requests, stock checks, approvals by email, purchase requests and RFQs, with who and when on every step.
+- **Workflows and approvals**: requests, stock checks, approvals by email, purchase requests, RFQs and PO approval, with who and when on every step.
 - **Reports, documents and dashboards**: QWeb PDFs in your own layout, and management pages with tabs by role.
 - **Access, data and training**: role-based access, master data mining, and hands-on training in English, Tamil or Hindi, with SOPs in English.
 
@@ -136,7 +136,7 @@ next: Tell me about the requisition workflow | Tell me about the export packing 
 buttons: work
 
 Highlights from my work at T&I (Odoo 16). You can click through all four in the **Work** section of this page:
-- **Material & purchase requisition**: a short pop-up to ask for material, a stock check, approval by email, then a material issue or a purchase request and RFQ.
+- **Material & purchase requisition**: a short pop-up to ask for material, a stock check, approval by email, then a material issue or a purchase request, RFQ and PO approval, until the material is received.
 - **Export packing**: the Packing List and one Packing Slip sticker per package, printed from each delivery.
 - **People tracking**: on a shared login, every step shows the real person.
 - **Management dashboard**: one page for directors and managers, with tabs by role.
@@ -152,6 +152,8 @@ It replaced manual material requests with one Odoo flow:
 2. **Stores check stock**, and the **Production Manager approves**, in Odoo or straight from the email.
 3. Anything short goes to a **director** for approval.
 4. In-stock items are **issued**. Approved shortages become a **purchase request and an RFQ**.
+5. The **purchase order** goes to a director for **approval**.
+6. When the material arrives, the person who asked **marks it received**, and the request closes.
 
 Every step is recorded with who and when. You can try both paths (all in stock, or short) in the Work section.
 
@@ -173,7 +175,8 @@ next: How do approvals by email work? | Tell me about the dashboards
 When something is short:
 1. The shortage goes to a **director** for approval.
 2. Once approved, a **purchase request** is created and moves on to an **RFQ**, linked back to the original request.
-3. What is in stock can still be issued.
+3. The purchase order goes to a director for **PO approval**.
+4. What is in stock can still be issued.
 
 If the director rejects it, the request goes back for review.
 

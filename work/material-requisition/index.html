@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Odoo Requisition &amp; Approval Workflow Case Study · Yusuf Khan</title>
-  <meta name="description" content="How I replaced manual material requests with one Odoo 16 flow: a stock check, approval by email, then a material issue or a purchase request and RFQ.">
+  <meta name="description" content="How I replaced manual material requests with one Odoo 16 flow: a stock check, approval by email, then a material issue or a purchase request, RFQ and PO approval, until the material is received.">
   <meta name="author" content="Yusuf Khan">
   <meta name="theme-color" content="#f6f5f1" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#0c1220" media="(prefers-color-scheme: dark)">
@@ -12,7 +12,7 @@
 
   <meta property="og:type" content="article">
   <meta property="og:title" content="Material &amp; Purchase Requisition in Odoo · Yusuf Khan">
-  <meta property="og:description" content="How I replaced manual material requests with one Odoo 16 flow: a stock check, approval by email, then a material issue or a purchase request and RFQ.">
+  <meta property="og:description" content="How I replaced manual material requests with one Odoo 16 flow: a stock check, approval by email, then a material issue or a purchase request, RFQ and PO approval, until the material is received.">
   <meta property="og:url" content="https://yusufi8.github.io/work/material-requisition/">
   <meta property="og:image" content="https://yusufi8.github.io/images/share.png">
   <meta property="og:image:width" content="1200">
@@ -107,7 +107,7 @@
         <a class="crumb" href="/#work">← Back to work</a>
         <p class="case-where">Built at T&amp;I · Odoo 16 Enterprise</p>
         <h1>Material &amp; Purchase Requisition</h1>
-        <p class="cs-lede">Material requests were handled by hand. I replaced them with one Odoo flow, from the request to a material issue or a purchase request and RFQ, with every step recorded.</p>
+        <p class="cs-lede">Material requests were handled by hand. I replaced them with one Odoo flow, from the request to a material issue, or a purchase request, RFQ and PO approval until the material is received, with every step recorded.</p>
         <dl class="cs-meta">
           <div><dt>Role</dt><dd>Design and build</dd></div>
           <div><dt>Where</dt><dd>T&amp;I, Coimbatore</dd></div>
@@ -130,7 +130,8 @@
               <li><strong>A short Request Materials pop-up</strong> for the person who needs material: department, date needed, priority, what it's for, and the products.</li>
               <li><strong>A stock check by stores</strong> before anything moves.</li>
               <li><strong>Role-based approval by email</strong>: the Production Manager approves, and a director approves shortages, in Odoo or straight from the email.</li>
-              <li><strong>Two ways forward</strong>: a material issue for what's in stock, or a purchase request and RFQ for what's short.</li>
+              <li><strong>Two ways forward</strong>: a material issue for what's in stock, or a purchase request, RFQ and PO approval for what's short.</li>
+              <li><strong>Closed on receipt</strong>: the person who asked marks the material received, and the request closes.</li>
               <li><strong>Who and when</strong> recorded on every step.</li>
               <li><strong>A Management dashboard</strong> where directors and managers see open requests and where documents wait.</li>
             </ul>
@@ -143,6 +144,8 @@
               <li><strong>Check and approve</strong>Stores check stock, and the Production Manager approves, in Odoo or from the email.</li>
               <li><strong>Shortage</strong>Anything short goes to a director for approval.</li>
               <li><strong>Issue or purchase</strong>In-stock items are issued. Approved shortages become a purchase request and an RFQ.</li>
+              <li><strong>PO approval</strong>The purchase order goes to a director for approval.</li>
+              <li><strong>Received</strong>When the material arrives, the person who asked marks it received, and the request closes.</li>
             </ol>
           </section>
 

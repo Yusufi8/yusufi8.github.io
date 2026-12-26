@@ -15,7 +15,7 @@ script.js                  Theme toggle, mobile menu, scroll highlights, reveal,
 screens/                   The clickable Odoo screens (screens.js draws them, screens.css styles them)
 chat/                      The chat: answers.md (every answer) and chat.js
 images/                    Profile photo, share image (share.png); images/brand/ holds the logo (mark.png for light,
-                           mark-dark.png for dark), favicon and phone icon; images/work/ holds sanitized
+                           mark-dark.png for dark, logo-full*.png with name and title), favicon and phone icon; images/work/ holds sanitized
                            screenshots, not used on pages
 resume/                    Downloadable CV (Yusuf-Khan-CV.pdf)
 robots.txt, sitemap.xml    Search engine files; add new pages to the sitemap
